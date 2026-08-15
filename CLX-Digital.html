@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLX Digital — Where Creative Logic Meets Real-World Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #160F0A;
+      --bg-elev: #221609;
+      --bg-elev-2: #2B1B0F;
+      --bronze: #C08847;
+      --bronze-light: #E8B978;
+      --bronze-dim: #8A5E2E;
+      --cream: #F3E9DC;
+      --muted: #B8A48D;
+      --line: rgba(232, 185, 120, 0.16);
+      --line-soft: rgba(243, 233, 220, 0.08);
+      --display: 'Playfair Display', serif;
+      --sans: 'Inter', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    @media (max-width:640px) {
+      .wrap {
+        padding: 0 20px;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(192, 136, 71, 0.08), transparent 45%),
+        radial-gradient(ellipse at 100% 30%, rgba(192, 136, 71, 0.05), transparent 40%);
+    }
+
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 15, 10, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+    }
+
+    .nav-mark {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-mark .x {
+      color: var(--bronze-light);
+    }
+
+    .nav-logo {
+      width: 26px;
+      height: 26px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 13.5px;
+      font-family: var(--mono);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--bronze-light);
+      border-color: var(--bronze-light);
+    }
+
+    @media (max-width:640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 56px;
+      align-items: center;
+    }
+
+    @media (max-width:860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 26px;
+      height: 1px;
+      background: var(--bronze);
+      display: inline-block;
+    }
+
+    h1.hero-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-style: normal;
+      font-size: clamp(38px, 5.6vw, 64px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--bronze-light);
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      max-width: 520px;
+      font-size: 16.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      margin-top: 34px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      padding: 13px 24px;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--bronze);
+      color: var(--bg);
+      border: 1px solid var(--bronze);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--bronze-light);
+      border-color: var(--bronze-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: var(--bronze-light);
+      color: var(--bronze-light);
+    }
+
+    .hero-mark {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: 20px;
+    }
+
+    .hero-mark img {
+      width: 100%;
+      display: block;
+    }
+
+    .signature {
+      margin-top: 60px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .sig-node {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 150px;
+      flex-shrink: 0;
+    }
+
+    .sig-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .sig-val {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--cream);
+    }
+
+    .sig-line {
+      flex-shrink: 0;
+      width: 52px;
+      height: 1px;
+      margin: 0 6px;
+      position: relative;
+      top: -1px;
+      background-image: linear-gradient(to right, var(--line) 0 6px, transparent 6px 10px);
+      background-size: 10px 1px;
+      background-repeat: repeat-x;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 46px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+    }
+
+    h2.section-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(26px, 3.4vw, 38px);
+      margin-top: 10px;
+      max-width: 640px;
+      color: var(--cream);
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    @media (max-width:800px) {
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mission-quote {
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(21px, 2.4vw, 28px);
+      line-height: 1.55;
+      color: var(--cream);
+    }
+
+    .mission-quote span {
+      color: var(--bronze-light);
+    }
+
+    .motto-box {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: 30px;
+    }
+
+    .motto-box .k {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .motto-box .v {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 20px;
+      margin-bottom: 24px;
+      color: var(--bronze-light);
+    }
+
+    .motto-box .v:last-child {
+      margin-bottom: 0;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 1.3fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line-soft);
+      align-items: baseline;
+    }
+
+    .service-row:last-child {
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    @media (max-width:700px) {
+      .service-row {
+        grid-template-columns: 36px 1fr;
+        row-gap: 8px;
+      }
+
+      .service-row .service-desc {
+        grid-column: 2 / -1;
+      }
+    }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--bronze);
+    }
+
+    .service-name {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--cream);
+    }
+
+    .service-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    @media (max-width:700px) {
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage {
+      background: var(--bg-elev);
+      padding: 34px;
+    }
+
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+    }
+
+    .stage-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--bronze-light);
+    }
+
+    .stage-years {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stage-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 23px;
+      margin-bottom: 22px;
+      color: var(--cream);
+    }
+
+    .stage-skills {
+      list-style: none;
+    }
+
+    .stage-skills li {
+      font-size: 14px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .stage-skills li:before {
+      content: '—';
+      color: var(--bronze);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    @media (max-width:800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-card {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: 34px;
+    }
+
+    .about-card .role {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .about-card .name {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 25px;
+      margin-bottom: 16px;
+      color: var(--cream);
+    }
+
+    .about-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      color: var(--bronze-light);
+    }
+
+    .about-text p {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-text strong {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .contact {
+      border-bottom: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+    }
+
+    @media (max-width:800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.12;
+      max-width: 520px;
+      color: var(--cream);
+    }
+
+    .contact-sub {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 440px;
+    }
+
+    .contact-links {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 14.5px;
+      text-decoration: none;
+      color: var(--cream);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-soft);
+      max-width: 420px;
+      justify-content: space-between;
+      transition: border-color .2s, gap .2s, color .2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--bronze-light);
+      color: var(--bronze-light);
+      gap: 20px;
+    }
+
+    .contact-link .arr {
+      color: var(--bronze);
+    }
+
+    .contact-note {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: 28px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-note strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--bronze-light);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 32px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site">
+    <div class="wrap nav">
+      <div class="nav-mark"><img src="clx-logo-hero.jpeg" alt="CLX Digital" class="nav-logo"> CL<span class="x">X</span>
+        DIGITAL</div>
+      <nav class="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#services">Services</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">Founder</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Creative Logic X</div>
+        <h1 class="hero-title">Where creative logic meets <em>real&#8209;world</em> solutions.</h1>
+        <p class="hero-sub">CLX Digital uses engineering, data, and artificial intelligence to solve real problems,
+          create opportunity through education, and build toward a company that drives innovation across Africa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Start a conversation →</a>
+          <a class="btn btn-ghost" href="#services">See what we do</a>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <img src="clx-logo-hero.jpeg" alt="CLX Digital logo">
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="signature">
+        <div class="sig-node">
+          <div class="sig-tag">Foundation</div>
+          <div class="sig-val">Chemical Engineering</div>
+        </div>
+        <div class="sig-line"></div>
+        <div class="sig-node">
+          <div class="sig-tag">Building now</div>
+          <div class="sig-val">Data &amp; AI Fundamentals</div>
+        </div>
+        <div class="sig-line"></div>
+        <div class="sig-node">
+          <div class="sig-tag">2027–2029</div>
+          <div class="sig-val">Industrial AI &amp; ML</div>
+        </div>
+        <div class="sig-line"></div>
+        <div class="sig-node">
+          <div class="sig-tag">Destination</div>
+          <div class="sig-val">CLX Digital, at scale</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mission">
+    <div class="wrap mission-grid">
+      <div>
+        <div class="section-label">01 — Mission</div>
+        <p class="mission-quote">"To use <span>engineering, data, and artificial intelligence</span> to solve real-world
+          problems, create opportunities for others through education, and build a company that drives innovation across
+          Africa."</p>
+      </div>
+      <div class="motto-box">
+        <div class="k">Personal motto</div>
+        <div class="v">Build what you wish existed.</div>
+        <div class="k">Working principle</div>
+        <div class="v">Stay hungry. Stay foolish.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-label">02 — Services</div>
+          <h2 class="section-title">Practical work, four ways.</h2>
+        </div>
+      </div>
+      <div class="services-list">
+        <div class="service-row">
+          <div class="service-num">01</div>
+          <div class="service-name">Data Analysis</div>
+          <div class="service-desc">Turning raw, messy data into decisions — cleaning, analysis, and dashboards (Excel,
+            SQL, Power BI, Python) built for people who need answers, not spreadsheets.</div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">02</div>
+          <div class="service-name">AI Solutions</div>
+          <div class="service-desc">Applying AI fundamentals to real workflows — from process optimization ideas to
+            early-stage automation, grounded in an engineering approach to problem-solving.</div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">03</div>
+          <div class="service-name">Technical Writing</div>
+          <div class="service-desc">Breaking down complex, technical subject matter — engineering, data, research — into
+            documentation and content that's actually clear to read.</div>
+        </div>
+        <div class="service-row">
+          <div class="service-num">04</div>
+          <div class="service-name">Technical Training</div>
+          <div class="service-desc">Corporate and student-facing sessions on data tools and AI fundamentals, built from
+            the same systems used to teach myself.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-label">03 — Roadmap</div>
+          <h2 class="section-title">Built in public, one stage at a time.</h2>
+        </div>
+      </div>
+      <div class="roadmap">
+        <div class="stage">
+          <div class="stage-head">
+            <div class="stage-name">Stage 01 — Build Skills</div>
+            <div class="stage-years">2024 – 2027</div>
+          </div>
+          <div class="stage-title">Foundation</div>
+          <ul class="stage-skills">
+            <li>Chemical Engineering</li>
+            <li>Data Analysis</li>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Power BI</li>
+            <li>Technical Writing</li>
+            <li>AI Fundamentals</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <div class="stage-head">
+            <div class="stage-name">Stage 02 — Become an Expert</div>
+            <div class="stage-years">2027 – 2029</div>
+          </div>
+          <div class="stage-title">Depth</div>
+          <ul class="stage-skills">
+            <li>Machine Learning</li>
+            <li>Artificial Intelligence</li>
+            <li>Process Optimization</li>
+            <li>Industrial AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-card">
+        <div class="role">Founder</div>
+        <div class="name">Choice Jatto</div>
+        <p>Chemical Engineering undergraduate at Lagos State University of Science and Technology, currently on SIWES
+          placement in process operations.</p>
+        <div class="badge-row">
+          <span class="badge">1st Place — NSChE Lagos/Ogun Sustainable Energy Competition</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>CLX Digital started as a question: what happens when you take an engineer's habit of building real, working
+          systems and point it at data and AI?</p>
+        <p>It's currently a solo effort, run alongside a Chemical Engineering degree — built one skill, one project, and
+          one honest post at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="contact-title">Have a data, AI, or technical writing problem worth solving?</h2>
+        <p class="contact-sub">CLX Digital is open to small projects, collaborations, and conversations with people
+          building in engineering, data, and technology.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:Hello.clxdigital@gmail.com">Hello.clxdigital@gmail.com <span
+              class="arr">→</span></a>
+          <a class="contact-link" href="https://wa.me/2349137874089" target="_blank" rel="noopener">WhatsApp — +234 913
+            787 4089 <span class="arr">→</span></a>
+          <a class="contact-link"
+            href="https://linkedin.com/in/choice-jatto-2ab158248?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank" rel="noopener">LinkedIn — Choice Jatto <span class="arr">→</span></a>
+          <a class="contact-link" href="#" target="_blank" rel="noopener">CLX Digital on LinkedIn (coming soon) <span
+              class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="contact-note">
+        <strong>Currently</strong>
+        Balancing a Chemical Engineering degree, a SIWES placement, and building CLX Digital's first skills stage.
+        Response time is honest, not instant — usually within 48 hours.
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div>CLX Digital — Creative Logic X</div>
+    <div>Built &amp; designed by Choice Jatto</div>
+  </footer>
+
+</body>
+
+</html>
